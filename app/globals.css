@@ -1,0 +1,908 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 350 85% 40%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 45 80% 50%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 350 85% 40%;
+    --radius: 0.75rem;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 350 85% 45%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 45 80% 50%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 350 85% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus styles - softer and less intrusive */
+  :focus {
+    @apply outline-none;
+  }
+
+  :focus-visible {
+    @apply outline-none;
+  }
+
+  a:focus,
+  button:focus,
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply outline-none;
+  }
+
+  /* Skip link focus */
+  #main-content:focus {
+    @apply outline-none;
+  }
+
+  /* Responsive font sizes */
+  h1 {
+    @apply text-3xl md:text-4xl lg:text-5xl xl:text-6xl;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  /* Responsive spacing */
+  section {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Enhanced notification animations */
+@keyframes notification-pulse {
+  0% {
+    box-shadow: 0 0 5px 0px rgba(var(--primary), 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(var(--primary), 0.5);
+  }
+  100% {
+    box-shadow: 0 0 5px 0px rgba(var(--primary), 0.3);
+  }
+}
+
+.notification-pulse {
+  animation: notification-pulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Enhanced pulse glow animation */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px 0 rgba(244, 63, 94, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(244, 63, 94, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 5px 0 rgba(244, 63, 94, 0.3);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Gold pulse glow */
+@keyframes gold-pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px 0px rgba(212, 175, 55, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(212, 175, 55, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 5px 0px rgba(212, 175, 55, 0.3);
+  }
+}
+
+.animate-gold-pulse {
+  animation: gold-pulse-glow 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Neon effects */
+.neon-glow {
+  border-color: rgba(244, 63, 94, 0.5);
+  box-shadow: 0 0 15px 2px rgba(225, 78, 102, 0.3);
+  transition: all 0.3s ease;
+}
+
+.neon-glow:hover {
+  box-shadow: 0 0 20px 5px rgba(225, 78, 102, 0.4);
+}
+
+.neon-text {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neon-text:hover {
+  text-shadow: 0 0 8px rgba(200, 40, 60, 0.7);
+}
+
+/* Gold neon text */
+.gold-neon-text {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gold-neon-text:hover {
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+}
+
+/* Card title glow on card hover */
+.card-hover-effect:hover .card-title {
+  color: hsl(var(--primary));
+}
+
+/* Process and Services cards title glow */
+.process-card:hover .process-title,
+.service-card:hover .service-title {
+  color: hsl(var(--primary));
+}
+
+.neon-border {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(200, 40, 60, 0.2);
+  @apply rounded-xl;
+}
+
+.neon-border:hover {
+  border-color: rgba(200, 40, 60, 0.7);
+  box-shadow: 0 0 10px 1px rgba(200, 40, 60, 0.5);
+}
+
+/* Gold neon border */
+.gold-neon-border {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  @apply rounded-xl;
+}
+
+.gold-neon-border:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 0 10px 1px rgba(212, 175, 55, 0.5);
+}
+
+/* Tag animations */
+.tag {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(200, 40, 60, 0.3);
+}
+
+/* Button animations */
+.btn-hover-effect {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-hover-effect:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-hover-effect:hover:after {
+  transform: translateX(100%);
+}
+
+/* Gold button hover effect */
+.gold-btn-hover-effect {
+  @apply rounded-full;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gold-btn-hover-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gold-btn-hover-effect:hover::after {
+  left: 100%;
+}
+
+/* Read More button styles */
+.read-more-btn {
+  @apply bg-gradient-to-r from-primary/90 to-accent/90 text-primary-foreground hover:from-primary hover:to-accent neon-glow px-6 py-2 rounded-full;
+}
+
+/* Shimmer effect */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Gold shimmer effect */
+.gold-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Rotate animation */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotate {
+  animation: rotate 20s linear infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate 30s linear infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Nav link styles */
+.nav-link {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Card consistency */
+.equal-height {
+  display: flex;
+  flex-direction: column;
+}
+
+.equal-height > * {
+  flex-grow: 1;
+}
+
+/* FAQ styling */
+.faq-item {
+  @apply border-b border-primary/20 transition-all duration-300;
+}
+
+.faq-item:hover {
+  @apply border-primary/50 bg-primary/5;
+}
+
+.faq-question {
+  @apply py-4 font-medium text-lg transition-colors hover:text-primary;
+}
+
+.faq-answer {
+  @apply pb-4 text-muted-foreground;
+}
+
+/* Circle image containers */
+.circle-image-container {
+  @apply relative overflow-hidden rounded-full;
+}
+
+.circle-image {
+  @apply object-cover w-full h-full;
+}
+
+/* Floating buttons */
+.floating-buttons {
+  @apply fixed bottom-6 right-6 flex flex-col gap-3 z-50;
+}
+
+.floating-button {
+  @apply p-3 rounded-full bg-primary text-primary-foreground shadow-lg neon-glow transition-all duration-300;
+}
+
+.floating-button:hover {
+  @apply transform scale-110;
+}
+
+/* Silver text effect */
+.rose-silver-text {
+  background: linear-gradient(to right, #ffffff, #ffccd5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold accent text */
+.gold-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(to right, #d4af37, #f9f295, #d4af37);
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(20, 20, 25, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  border-radius: 0.5rem;
+}
+
+.glass-card:hover {
+  background: rgba(25, 25, 30, 0.6);
+  border: 1px solid rgba(200, 40, 60, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 8px rgba(200, 40, 60, 0.3);
+}
+
+/* Gold glass card effect */
+.gold-glass-card {
+  background: rgba(20, 20, 25, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  @apply rounded-xl;
+}
+
+.gold-glass-card:hover {
+  background: rgba(25, 25, 30, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* Accent border */
+.accent-border {
+  position: relative;
+  border: 1px solid rgba(200, 40, 60, 0.3);
+  overflow: hidden;
+}
+
+.accent-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(var(--accent)), transparent);
+  transition: 0.5s;
+}
+
+.accent-border:hover::before {
+  left: 100%;
+}
+
+/* Divider styles */
+.fancy-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 40, 60, 0.5), transparent);
+  margin: 2rem 0;
+}
+
+/* Gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+  margin: 2rem 0;
+}
+
+/* Media queries for better responsiveness */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .floating-buttons {
+    bottom: 4rem;
+    right: 1rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .neon-glow,
+  .neon-text,
+  .neon-border,
+  .animate-float,
+  .animate-pulse-glow {
+    animation: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+  }
+
+  header,
+  footer,
+  .animated-background,
+  .floating-buttons {
+    display: none !important;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom focus styles for accordion items */
+.accordion-item:focus-within {
+  @apply outline-none;
+}
+
+/* Custom focus styles for navigation */
+.nav-item:focus-within {
+  @apply outline-none;
+}
+
+/* Testimonial card styles */
+.testimonial-card {
+  @apply relative overflow-hidden rounded-xl p-6 bg-card/30 backdrop-blur-sm border border-primary/10 transition-all duration-300;
+}
+
+.testimonial-card:hover {
+  @apply border-primary/30 shadow-lg shadow-primary/5;
+}
+
+/* Skill bar animation */
+@keyframes fillBar {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--fill-width);
+  }
+}
+
+.skill-bar {
+  @apply h-2 rounded-full bg-primary relative overflow-hidden;
+  animation: fillBar 1.5s ease-out forwards;
+}
+
+/* Gold skill bar */
+.gold-skill-bar {
+  @apply h-2 rounded-full bg-accent relative overflow-hidden;
+  animation: fillBar 1.5s ease-out forwards;
+}
+
+/* Timeline styles */
+.timeline-container {
+  @apply relative pl-8 border-l-2 border-primary/30 space-y-10;
+}
+
+.timeline-card {
+  @apply p-4 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/10 transition-all duration-300;
+}
+
+.timeline-card:hover {
+  @apply border-primary/30 shadow-lg shadow-primary/5;
+}
+
+/* Pricing toggle styles */
+.pricing-toggle {
+  @apply relative inline-flex h-10 rounded-full bg-primary/10 p-1 transition-colors;
+}
+
+.pricing-toggle-option {
+  @apply relative z-10 flex h-8 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors;
+}
+
+.pricing-toggle-option.active {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
+}
+
+/* Animated underline */
+.animated-underline {
+  @apply relative;
+}
+
+.animated-underline::after {
+  content: "";
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+}
+
+.animated-underline:hover::after {
+  @apply w-full;
+}
+
+/* Gold animated underline */
+.gold-animated-underline {
+  @apply relative;
+}
+
+.gold-animated-underline::after {
+  content: "";
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+}
+
+.gold-animated-underline:hover::after {
+  @apply w-full;
+}
+
+/* Tooltip styles */
+.tooltip {
+  @apply relative inline-block;
+}
+
+.tooltip-text {
+  @apply invisible absolute z-10 w-max p-2 rounded-md bg-popover text-popover-foreground text-xs opacity-0 transition-opacity duration-300 bottom-full left-1/2 -translate-x-1/2 mb-2;
+}
+
+.tooltip:hover .tooltip-text {
+  @apply visible opacity-100;
+}
+
+/* Custom checkbox styles */
+.custom-checkbox {
+  @apply relative h-5 w-5 rounded border border-primary/30 bg-transparent transition-colors;
+}
+
+.custom-checkbox:checked {
+  @apply bg-primary border-primary;
+}
+
+.custom-checkbox:checked::after {
+  content: "✓";
+  @apply absolute inset-0 flex items-center justify-center text-primary-foreground text-xs font-bold;
+}
+
+/* Blob animation */
+@keyframes blob {
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  25% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+  50% {
+    border-radius: 50% 60% 30% 70% / 30% 40% 70% 60%;
+  }
+  75% {
+    border-radius: 60% 40% 70% 30% / 70% 30% 50% 40%;
+  }
+}
+
+.blob {
+  animation: blob 8s ease-in-out infinite;
+}
+
+/* 3D card effect */
+.card-3d {
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+}
+
+/* Typing animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.typing-animation {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3.5s steps(40, end);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in forwards;
+}
+
+/* Staggered fade-in for children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+/* Blog post styling */
+.prose h2 {
+  @apply text-2xl font-bold mt-8 mb-4 pb-2 border-b border-primary/10;
+  scroll-margin-top: 100px;
+}
+
+.prose h3 {
+  @apply text-xl font-semibold mt-6 mb-3;
+  scroll-margin-top: 100px;
+}
+
+.prose p {
+  @apply mb-4 text-muted-foreground;
+}
+
+.prose ul,
+.prose ol {
+  @apply my-4 ml-6 text-muted-foreground;
+}
+
+.prose li {
+  @apply mb-2;
+}
+
+.prose a {
+  @apply text-primary hover:underline;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-primary/30 pl-4 italic my-4 text-muted-foreground;
+}
+
+.prose code {
+  @apply bg-primary/10 px-1 py-0.5 rounded text-sm;
+}
+
+.prose pre {
+  @apply bg-card/50 p-4 rounded-lg overflow-x-auto my-4;
+}
+
+/* Table of contents highlight for active section */
+.toc-link-active {
+  @apply bg-primary/10 text-primary font-medium;
+}
+
+/* Improved scrollbar for code blocks and search results */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/40;
+}
+
+/* Add custom scrollbar styling for the help modal */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-rose-500/20 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-rose-500/40;
+}
+
+/* Ensure headings have proper scroll margin for table of contents navigation */
+h2,
+h3,
+h4,
+h5,
+h6 {
+  scroll-margin-top: 120px;
+}
+
+/* Ensure search results appear above other elements */
+.blog-search-results {
+  z-index: 9999 !important;
+  position: relative;
+}
+
+/* Fix for blog post content to ensure proper visibility */
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 120px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Rose Gold Effects */
+.rose-gold-glow {
+  box-shadow: 0 0 15px 2px rgba(225, 78, 102, 0.3);
+  transition: all 0.3s ease;
+}
+
+.rose-gold-glow:hover {
+  box-shadow: 0 0 20px 5px rgba(225, 78, 102, 0.4);
+}
+
+.rose-gold-border {
+  box-shadow: 0 0 10px 1px rgba(225, 78, 102, 0.1);
+  transition: all 0.3s ease;
+}
+
+.rose-gold-border:hover {
+  box-shadow: 0 0 15px 2px rgba(225, 78, 102, 0.2);
+}
+

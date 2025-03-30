@@ -27,25 +27,26 @@
   }
 
   .light {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 7%;
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 7%;
-    --popover: 0 0% 98%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 350 85% 45%;
+    /* Softer light mode with a slight cream tint to reduce harshness */
+    --background: 30 20% 97%;
+    --foreground: 340 10% 15%;
+    --card: 30 20% 98%;
+    --card-foreground: 340 10% 15%;
+    --popover: 30 20% 98%;
+    --popover-foreground: 340 10% 15%;
+    --primary: 340 60% 50%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 92%;
-    --secondary-foreground: 0 0% 7%;
-    --muted: 0 0% 92%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 45 80% 50%;
+    --secondary: 30 20% 94%;
+    --secondary-foreground: 340 10% 15%;
+    --muted: 30 20% 94%;
+    --muted-foreground: 340 10% 40%;
+    --accent: 45 70% 50%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
-    --ring: 350 85% 45%;
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 340 60% 50%;
   }
 }
 
@@ -904,5 +905,236 @@ h6 {
 
 .rose-gold-border:hover {
   box-shadow: 0 0 15px 2px rgba(225, 78, 102, 0.2);
+}
+
+/* Add these rose gold theme styles to the end of the file */
+
+/* Rose Gold Theme Colors */
+:root {
+  --primary: 350 85% 40%;
+  --primary-foreground: 0 0% 98%;
+  --rose-gold-light: 340 70% 70%;
+  --rose-gold-medium: 340 60% 55%;
+  --rose-gold-dark: 340 50% 40%;
+}
+
+.dark {
+  --primary: 340 60% 55%;
+  --primary-foreground: 0 0% 98%;
+}
+
+/* Enhanced Rose Gold Effects */
+.rose-gold-glow {
+  box-shadow: 0 0 15px 2px rgba(225, 78, 102, 0.3);
+  transition: all 0.3s ease;
+}
+
+.rose-gold-glow:hover {
+  box-shadow: 0 0 20px 5px rgba(225, 78, 102, 0.4);
+}
+
+.rose-gold-border {
+  border-color: rgba(225, 78, 102, 0.3);
+  transition: all 0.3s ease;
+}
+
+.rose-gold-border:hover {
+  border-color: rgba(225, 78, 102, 0.7);
+  box-shadow: 0 0 10px 1px rgba(225, 78, 102, 0.5);
+}
+
+.rose-gold-text {
+  color: rgb(225, 78, 102);
+  transition: all 0.3s ease;
+}
+
+.rose-gold-text:hover {
+  text-shadow: 0 0 8px rgba(225, 78, 102, 0.7);
+}
+
+/* Rose Gold Button */
+.rose-gold-button {
+  background: linear-gradient(to right, #e15e66, #d4697a);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.rose-gold-button:hover {
+  background: linear-gradient(to right, #d4697a, #e15e66);
+  box-shadow: 0 0 15px rgba(225, 78, 102, 0.5);
+}
+
+/* Rose Gold Card */
+.rose-gold-card {
+  background: rgba(20, 10, 15, 0.8);
+  border: 1px solid rgba(225, 78, 102, 0.2);
+  box-shadow: 0 4px 15px rgba(225, 78, 102, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.rose-gold-card:hover {
+  border: 1px solid rgba(225, 78, 102, 0.4);
+  box-shadow: 0 8px 25px rgba(225, 78, 102, 0.2);
+}
+
+/* Rose Gold Gradient Text */
+.rose-gold-gradient-text {
+  background: linear-gradient(to right, #e15e66, #d4697a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rose Gold Shimmer Effect */
+@keyframes rose-gold-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.rose-gold-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(225, 78, 102, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: rose-gold-shimmer 2s infinite;
+}
+
+/* Add these styles to the end of the file to ensure proper toast styling in both themes */
+
+/* Toast styling for light/dark modes */
+.toast-light {
+  background: rgba(250, 245, 245, 0.95);
+  border: 1px solid rgba(200, 200, 210, 0.3);
+  color: #9c4d57;
+  box-shadow: 0 10px 25px -5px rgba(190, 190, 200, 0.3);
+}
+
+.toast-dark {
+  background: rgba(30, 10, 20, 0.85);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  color: #f9a8b4;
+  box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.3);
+}
+
+/* Rose silver theme for light mode */
+.light {
+  --toast-background: rgba(250, 245, 245, 0.95);
+  --toast-border: rgba(200, 200, 210, 0.3);
+  --toast-text: #9c4d57;
+  --toast-text-muted: rgba(156, 77, 87, 0.8);
+  --toast-shadow: rgba(190, 190, 200, 0.3);
+}
+
+/* Rose gold theme for dark mode */
+.dark {
+  --toast-background: rgba(30, 10, 20, 0.85);
+  --toast-border: rgba(244, 63, 94, 0.2);
+  --toast-text: #f9a8b4;
+  --toast-text-muted: rgba(249, 168, 180, 0.7);
+  --toast-shadow: rgba(244, 63, 94, 0.3);
+}
+
+/* Pulse animation for toasts */
+@keyframes toast-pulse {
+  0% {
+    box-shadow: 0 0 5px 0px var(--toast-shadow);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px var(--toast-shadow);
+  }
+  100% {
+    box-shadow: 0 0 5px 0px var(--toast-shadow);
+  }
+}
+
+.toast-pulse {
+  animation: toast-pulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Add these styles to improve light mode appearance */
+.light .glass-card {
+  background: rgba(250, 245, 245, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 150, 150, 0.2);
+}
+
+.light .glass-card:hover {
+  background: rgba(250, 245, 245, 0.8);
+  border: 1px solid rgba(200, 150, 150, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), 0 0 8px rgba(200, 150, 150, 0.2);
+}
+
+.light .neon-glow {
+  box-shadow: 0 0 10px 1px rgba(200, 100, 120, 0.2);
+}
+
+.light .neon-glow:hover {
+  box-shadow: 0 0 15px 3px rgba(200, 100, 120, 0.3);
+}
+
+.light .silver-text {
+  background: linear-gradient(to right, #333333, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.light .rose-gold-text {
+  color: rgb(180, 70, 90);
+}
+
+/* Improve button styling in light mode */
+.light .btn-hover-effect {
+  background: linear-gradient(to right, rgb(200, 80, 100), rgb(180, 70, 90));
+  color: white;
+}
+
+.light .btn-hover-effect:hover {
+  background: linear-gradient(to right, rgb(180, 70, 90), rgb(160, 60, 80));
+}
+
+/* Improve card styling in light mode */
+.light .card {
+  background-color: rgba(250, 245, 245, 0.8);
+  border: 1px solid rgba(200, 150, 150, 0.2);
+}
+
+.light .card:hover {
+  border: 1px solid rgba(200, 150, 150, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Improve text contrast in light mode */
+.light .text-muted-foreground {
+  color: rgba(100, 50, 60, 0.8);
+}
+
+/* Improve focus styles in both modes */
+.focus\:ring-0:focus,
+.focus-visible\:ring-0:focus-visible,
+.focus-visible\:ring-offset-0:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-offset-width: 0px !important;
+  --tw-ring-offset-color: transparent !important;
+  --tw-ring-color: transparent !important;
+  --tw-ring-offset-shadow: none !important;
+  --tw-ring-shadow: none !important;
+}
+
+/* Improve floating buttons in both modes */
+.floating-buttons button {
+  border-radius: 9999px !important;
+  outline: none !important;
+}
+
+.floating-buttons button:focus,
+.floating-buttons button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 

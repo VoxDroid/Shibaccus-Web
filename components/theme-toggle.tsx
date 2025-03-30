@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
 import { Sun, Moon } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { toast } from "@/hooks/use-toast"
 
 export function ThemeToggle() {
@@ -31,19 +30,17 @@ export function ThemeToggle() {
   }
 
   return (
-    <Button
+    <button
       onClick={toggleTheme}
-      variant="outline"
-      size="icon"
-      aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className={`rounded-full bg-card/30 backdrop-blur-sm border-primary/10 hover:border-primary/30 hover:bg-primary/10 hover:text-primary transition-colors shadow-md ${
-        isHovered ? "animate-pulse-glow" : ""
-      }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      className={`flex items-center justify-center w-10 h-10 rounded-full bg-card/30 backdrop-blur-sm border border-primary/10 hover:border-primary/30 hover:bg-primary/10 hover:text-primary transition-colors shadow-md focus:outline-none ${
+        isHovered ? "animate-pulse-glow" : ""
+      }`}
+      aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-    </Button>
+    </button>
   )
 }
 

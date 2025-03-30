@@ -1,72 +1,72 @@
 "use client"
 
-import { useState } from "react"
-
-export type ToastProps = {
+// Define the toast state outside of any component to create a singleton
+type ToastProps = {
   id: string
-  title: string
+  title?: string
   description?: string
   variant?: "default" | "destructive"
+  duration?: number
 }
 
-type ToastOptions = {
-  title: string
-  description?: string
-  variant?: "default" | "destructive"
-}
+// Create a global state manager for toasts
+const toastState = {
+  toasts: [] as ToastProps[],
+  listeners: new Set<(toasts: ToastProps[]) => void>(),
 
-// Create a singleton instance to share toast state across the app
-let toasts: ToastProps[] = []
-let listeners: Function[] = []
+  addToast(toast: Omit<ToastProps, "id"> & { id?: string }) {
+    const id = toast.id || `toast-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
+    const duration = toast.duration || 3000
 
-const notify = () => {
-  listeners.forEach((listener) => listener(toasts))
-}
+    const newToast = { ...toast, id }
+    this.toasts = [...this.toasts, newToast]
+    this.notifyListeners()
 
-export function toast(options: ToastOptions) {
-  const id = Math.random().toString(36).substring(2, 9)
-  const newToast = {
-    id,
-    title: options.title,
-    description: options.description,
-    variant: options.variant || "default",
-  }
+    // Auto dismiss
+    setTimeout(() => {
+      this.removeToast(id)
+    }, duration)
 
-  toasts = [...toasts, newToast]
-  notify()
+    return id
+  },
 
-  // Auto-remove toast after 3 seconds
-  setTimeout(() => {
-    dismiss(id)
-  }, 3000)
+  removeToast(id: string) {
+    this.toasts = this.toasts.filter((t) => t.id !== id)
+    this.notifyListeners()
+  },
 
-  return id
-}
+  notifyListeners() {
+    this.listeners.forEach((listener) => listener([...this.toasts]))
+  },
 
-export function dismiss(id: string) {
-  toasts = toasts.filter((t) => t.id !== id)
-  notify()
-}
+  subscribe(listener: (toasts: ToastProps[]) => void) {
+    this.listeners.add(listener)
+    listener([...this.toasts]) // Initial state
 
-export function useToast() {
-  const [localToasts, setLocalToasts] = useState<ToastProps[]>(toasts)
-
-  // Subscribe to toast changes
-  useState(() => {
-    const listener = (updatedToasts: ToastProps[]) => {
-      setLocalToasts([...updatedToasts])
-    }
-
-    listeners.push(listener)
     return () => {
-      listeners = listeners.filter((l) => l !== listener)
+      this.listeners.delete(listener)
     }
-  })
+  },
+}
 
+// Direct export for convenience - these don't depend on React context
+export const toast = (props: Omit<ToastProps, "id"> & { id?: string }) => {
+  return toastState.addToast(props)
+}
+
+export const dismiss = (id: string) => {
+  return toastState.removeToast(id)
+}
+
+// Hook for components to use
+export function useToast() {
   return {
     toast,
     dismiss,
-    toasts: localToasts,
   }
 }
+
+// Export the toast state for the provider
+export { toastState }
+export type { ToastProps }
 

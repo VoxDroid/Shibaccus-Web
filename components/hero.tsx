@@ -26,7 +26,7 @@ export default function Hero() {
                 >
                   Innovative Tech Solutions
                 </motion.div>
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none silver-text">
+                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
                   Elevate Your Digital Presence
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">

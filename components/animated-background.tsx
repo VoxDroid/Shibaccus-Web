@@ -24,13 +24,25 @@ export function AnimatedBackground() {
     // Create particles
     const particlesArray: Particle[] = []
     const numberOfParticles = 50 // Increased number of particles
-    const colors = [
-      "rgba(200, 40, 60, 0.25)", // Primary red
-      "rgba(200, 40, 60, 0.15)", // Lighter red
-      "rgba(200, 40, 60, 0.20)", // Medium red
-      "rgba(180, 30, 50, 0.25)", // Darker red
-      "rgba(220, 50, 70, 0.15)", // Brighter red
-    ]
+
+    // Check if we're in light or dark mode
+    const isLightMode = document.documentElement.classList.contains("light")
+
+    const colors = isLightMode
+      ? [
+          "rgba(200, 100, 120, 0.15)", // Light rose gold
+          "rgba(200, 100, 120, 0.10)", // Lighter rose gold
+          "rgba(200, 100, 120, 0.12)", // Medium rose gold
+          "rgba(180, 90, 110, 0.15)", // Darker rose gold
+          "rgba(220, 110, 130, 0.10)", // Brighter rose gold
+        ]
+      : [
+          "rgba(225, 94, 102, 0.25)", // Rose gold
+          "rgba(225, 94, 102, 0.15)", // Lighter rose gold
+          "rgba(225, 94, 102, 0.20)", // Medium rose gold
+          "rgba(212, 105, 122, 0.25)", // Darker rose gold
+          "rgba(240, 98, 146, 0.15)", // Brighter rose gold
+        ]
 
     class Particle {
       x: number
@@ -78,9 +90,17 @@ export function AnimatedBackground() {
 
       // Draw subtle gradient background
       const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height)
-      gradient.addColorStop(0, "rgba(18, 18, 24, 0.2)")
-      gradient.addColorStop(0.5, "rgba(15, 15, 20, 0.2)")
-      gradient.addColorStop(1, "rgba(12, 12, 16, 0.2)")
+
+      if (isLightMode) {
+        gradient.addColorStop(0, "rgba(250, 245, 245, 0.2)")
+        gradient.addColorStop(0.5, "rgba(245, 240, 240, 0.2)")
+        gradient.addColorStop(1, "rgba(240, 235, 235, 0.2)")
+      } else {
+        gradient.addColorStop(0, "rgba(18, 10, 15, 0.2)")
+        gradient.addColorStop(0.5, "rgba(15, 8, 12, 0.2)")
+        gradient.addColorStop(1, "rgba(12, 6, 10, 0.2)")
+      }
+
       ctx.fillStyle = gradient
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
@@ -105,13 +125,15 @@ export function AnimatedBackground() {
           if (distance < 180) {
             // Increased connection distance
             // More visible connections
-            const opacity = 0.08 - distance / 3000
+            const opacity = isLightMode
+              ? 0.04 - distance / 6000 // Less visible in light mode
+              : 0.08 - distance / 3000 // More visible in dark mode
 
-            // Use only red colors for connections
-            const lineColor = `rgba(200, 40, 60, ${opacity})`
+            // Use rose gold colors for connections
+            const lineColor = isLightMode ? `rgba(200, 100, 120, ${opacity})` : `rgba(225, 94, 102, ${opacity})`
 
             ctx.strokeStyle = lineColor
-            ctx.lineWidth = 0.6 // Slightly thicker lines
+            ctx.lineWidth = isLightMode ? 0.4 : 0.6 // Thinner lines in light mode
             ctx.beginPath()
             ctx.moveTo(particlesArray[a].x, particlesArray[a].y)
             ctx.lineTo(particlesArray[b].x, particlesArray[b].y)
@@ -121,11 +143,25 @@ export function AnimatedBackground() {
       }
     }
 
+    // Check for theme changes
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.attributeName === "class") {
+          // Reinitialize particles with new colors
+          particlesArray.length = 0
+          init()
+        }
+      })
+    })
+
+    observer.observe(document.documentElement, { attributes: true })
+
     init()
     animate()
 
     return () => {
       window.removeEventListener("resize", setCanvasDimensions)
+      observer.disconnect()
     }
   }, [])
 

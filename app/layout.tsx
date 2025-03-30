@@ -8,11 +8,12 @@ import Footer from "@/components/footer"
 import { Providers } from "@/components/providers"
 import { AnimatedBackground } from "@/components/animated-background"
 import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
-import { Toaster } from "@/components/ui/toaster"
+// import { Toaster } from "@/components/ui/toaster" - Remove this line
 import { SkipToContent } from "@/components/skip-to-content"
 import { FloatingButtons } from "@/components/floating-buttons"
 import { ToastProvider } from "@/components/toast-provider"
 import { cn } from "@/lib/utils"
+import { HelpModal } from "@/components/help-modal"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -24,6 +25,7 @@ export const metadata = {
   title: "Shibaccus",
   description: "Innovative tech solutions by an international team of developers based in Tokyo, Japan",
   generator: "VoxDroid",
+  themeColor: "#e15e66", // Rose gold theme color
 }
 
 export default function RootLayout({
@@ -36,24 +38,10 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/ico/Shibaccus.ico" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <meta name="theme-color" content="#121212" />
+        <meta name="theme-color" content="#e15e66" />
       </head>
       <body className={cn("min-h-screen bg-background antialiased", poppins.variable)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {/* <Providers>
-            <SkipToContent />
-            <AnimatedBackground />
-            <div className="flex min-h-screen flex-col">
-              <Header />
-              <div className="flex-grow" id="main-content" tabIndex={-1}>
-                {children}
-              </div>
-              <Footer />
-            </div>
-            <FloatingButtons />
-            <KeyboardShortcuts />
-            <Toaster />
-          </Providers> */}
           <KeyboardShortcuts />
           <ToastProvider />
           <Providers>
@@ -67,10 +55,15 @@ export default function RootLayout({
               <Footer />
             </div>
             <FloatingButtons />
-            <Toaster />
+            <HelpModal />
+            {/* <Toaster /> */}
           </Providers>
         </ThemeProvider>
       </body>
     </html>
   )
 }
+
+
+
+import './globals.css'

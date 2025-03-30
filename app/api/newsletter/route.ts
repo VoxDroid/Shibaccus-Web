@@ -20,7 +20,6 @@ export async function POST(request: Request) {
     // 2. Add the email to your newsletter list (database or third-party service like Mailchimp)
     // 3. Send a confirmation email to the user
 
-    // For demonstration purposes, we're just logging the email
     console.log("Newsletter subscription:", email)
 
     // Return a success response

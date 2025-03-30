@@ -16,12 +16,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid email format" }, { status: 400 })
     }
 
-    // In a real application, you would:
     // 1. Send an email using a service like SendGrid, Mailgun, etc.
     // 2. Store the contact in a database
     // 3. Set up notifications for new contacts
 
-    // For demonstration purposes, we're just logging the data
     console.log("Contact form submission:", { name, email, subject, message })
 
     // Simulate a delay to show loading state

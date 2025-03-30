@@ -157,11 +157,11 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-semibold neon-text">Email</h3>
                       <a
-                        href="mailto:contact@yourfreelance.com"
+                        href="mailto:contact@shibaccusteam.com"
                         className="text-muted-foreground hover:text-primary transition-colors"
-                        aria-label="Send email to contact@yourfreelance.com"
+                        aria-label="Send email to contact@shibaccusteam.com"
                       >
-                        contact@yourfreelance.com
+                        contact@shibaccusteam.com
                       </a>
                     </div>
                   </CardContent>
@@ -181,11 +181,11 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-semibold neon-text">Phone</h3>
                       <a
-                        href="tel:+15551234567"
+                        href="tel:+815551234567"
                         className="text-muted-foreground hover:text-primary transition-colors"
-                        aria-label="Call +1 (555) 123-4567"
+                        aria-label="Call +81 (555) 123-4567"
                       >
-                        +1 (555) 123-4567
+                        +81 (555) 123-4567
                       </a>
                     </div>
                   </CardContent>
@@ -269,7 +269,7 @@ export default function ContactPage() {
                         <Input
                           id="name"
                           name="name"
-                          placeholder="John Doe"
+                          placeholder="VoxDroid"
                           value={formData.name}
                           onChange={handleChange}
                           aria-required="true"
@@ -295,7 +295,7 @@ export default function ContactPage() {
                           id="email"
                           name="email"
                           type="email"
-                          placeholder="john@example.com"
+                          placeholder="voxdroid@github.com"
                           value={formData.email}
                           onChange={handleChange}
                           aria-required="true"

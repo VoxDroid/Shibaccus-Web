@@ -116,14 +116,14 @@ export default function FaqPage() {
                         <Mail className="h-5 w-5 text-primary" />
                         <div>
                           <h4 className="font-medium">Email Us</h4>
-                          <p className="text-sm text-muted-foreground">contact@shibateam.com</p>
+                          <p className="text-sm text-muted-foreground">contact@shibaccusteam.com</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 hover:bg-primary/10 transition-colors">
                         <Phone className="h-5 w-5 text-primary" />
                         <div>
                           <h4 className="font-medium">Call Us</h4>
-                          <p className="text-sm text-muted-foreground">+1 (555) 123-4567</p>
+                          <p className="text-sm text-muted-foreground">+81 (555) 123-4567</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 hover:bg-primary/10 transition-colors">

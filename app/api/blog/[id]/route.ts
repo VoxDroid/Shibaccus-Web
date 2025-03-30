@@ -41,10 +41,10 @@ const blogPosts = [
       
       <p>By incorporating these trends thoughtfully, designers can create modern, engaging websites that provide excellent user experiences while standing out from the competition.</p>
     `,
-    image: "/placeholder.svg?height=600&width=800",
+    image: "/logo/Shibaccus.png?height=600&width=800",
     date: "June 15, 2023",
     author: "Alex Johnson",
-    authorImage: "/placeholder.svg?height=100&width=100",
+    authorImage: "/logo/Shibaccus.png?height=100&width=100",
     authorBio:
       "Alex is a senior UI/UX designer with over 10 years of experience in the industry. He specializes in creating user-centered designs that balance aesthetics with functionality.",
     category: "Design",
@@ -120,10 +120,10 @@ const blogPosts = [
       
       <p>By carefully evaluating these factors, you can select a technology stack that aligns with your project goals and sets you up for successful development and maintenance.</p>
     `,
-    image: "/placeholder.svg?height=600&width=800",
+    image: "/logo/Shibaccus.png?height=600&width=800",
     date: "May 28, 2023",
     author: "Sarah Williams",
-    authorImage: "/placeholder.svg?height=100&width=100",
+    authorImage: "/logo/Shibaccus.png?height=100&width=100",
     authorBio:
       "Sarah is a full-stack developer and technical architect with expertise in building scalable web applications. She has helped numerous startups choose and implement their technology stacks.",
     category: "Development",
@@ -189,10 +189,10 @@ const blogPosts = [
       
       <p>By prioritizing user experience in your digital products, you can create solutions that not only meet users' needs but also delight them, leading to better business outcomes and long-term success.</p>
     `,
-    image: "/placeholder.svg?height=600&width=800",
+    image: "/logo/Shibaccus.png?height=600&width=800",
     date: "April 12, 2023",
     author: "Michael Chen",
-    authorImage: "/placeholder.svg?height=100&width=100",
+    authorImage: "/logo/Shibaccus.png?height=100&width=100",
     authorBio:
       "Michael is a UX researcher and designer who has worked with companies ranging from startups to Fortune 500 enterprises. He is passionate about creating user-centered designs that solve real problems.",
     category: "UX/UI",
@@ -302,10 +302,10 @@ const blogPosts = [
       
       <p>By prioritizing website performance optimization, you can significantly improve user experience, increase engagement, and ultimately drive higher conversion rates for your business.</p>
     `,
-    image: "/placeholder.svg?height=600&width=800",
+    image: "/logo/Shibaccus.png?height=600&width=800",
     date: "March 5, 2023",
     author: "Emily Rodriguez",
-    authorImage: "/placeholder.svg?height=100&width=100",
+    authorImage: "/logo/Shibaccus.png?height=100&width=100",
     authorBio:
       "Emily is a performance optimization specialist with a background in front-end development. She helps companies improve their website speed and user experience to drive better business results.",
     category: "Performance",
@@ -403,10 +403,10 @@ const blogPosts = [
       
       <p>The future of mobile app development will be shaped by these trends, requiring developers to continuously learn and adapt. Those who embrace these changes will be well-positioned to create innovative, engaging, and successful mobile applications in the coming years.</p>
     `,
-    image: "/placeholder.svg?height=600&width=800",
+    image: "/logo/Shibaccus.png?height=600&width=800",
     date: "February 20, 2023",
     author: "David Kim",
-    authorImage: "/placeholder.svg?height=100&width=100",
+    authorImage: "/logo/Shibaccus.png?height=100&width=100",
     authorBio:
       "David is a mobile app developer and technology strategist who has been building apps for iOS and Android for over a decade. He regularly speaks at technology conferences about the future of mobile development.",
     category: "Mobile",
@@ -570,10 +570,10 @@ const blogPosts = [
       
       <p>Remember that accessibility is not a one-time effort but an ongoing commitment. As your website evolves, continue to test and improve its accessibility to provide the best possible experience for all users.</p>
     `,
-    image: "/placeholder.svg?height=600&width=800",
+    image: "/logo/Shibaccus.png?height=600&width=800",
     date: "January 8, 2023",
     author: "Lisa Thompson",
-    authorImage: "/placeholder.svg?height=100&width=100",
+    authorImage: "/logo/Shibaccus.png?height=100&width=100",
     authorBio:
       "Lisa is an accessibility specialist and front-end developer who advocates for inclusive design practices. She conducts accessibility audits and training for organizations committed to making their digital products accessible to all users.",
     category: "Accessibility",

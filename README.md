@@ -111,7 +111,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ### Commands
 - **Development**: `npm run dev`
 - **Build**: `npm run build`
-- **Production**: `npm start`
+- **Production**: `npm run start`
 - **Lint**: `npm run lint`
 - **Format**: `npm run format`
 
@@ -259,7 +259,9 @@ Licensed under the [MIT License](LICENSE). See the license file for details.
 
 ## Contributing
 
-Contributions are welcome! To contribute:
+Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details on how to contribute, and review our [Code of Conduct](CODE_OF_CONDUCT.md) to ensure a positive and inclusive community.
+
+To contribute:
 1. Fork the repository: [https://github.com/VoxDroid/Shibaccus-Web](https://github.com/VoxDroid/Shibaccus-Web)
 2. Create a feature branch (`git checkout -b feature-name`)
 3. Commit your changes (`git commit -m "Add feature"`)
@@ -275,12 +277,14 @@ Questions or feedback? Reach out:
 
 ## Support
 
+For support, please refer to our [Support Guide](SUPPORT.md). If you encounter security issues, please review our [Security Policy](SECURITY.md).
+
 If you find this project useful, consider supporting its development:
 
 - **Ko-fi**: [Buy me a coffee](https://ko-fi.com/izeno)  
   [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/izeno)
-- **Star the Repository**: Give it a star on [GitHub](https://github.com/voxdroid/clarisse-portfolio)  
-- **Report Issues**: Submit bugs or suggestions on the [Issues page](https://github.com/voxdroid/clarisse-portfolio/issues)
+- **Star the Repository**: Give it a star on [GitHub](https://github.com/voxdroid/shibaccus-web)  
+- **Report Issues**: Submit bugs or suggestions on the [Issues page](https://github.com/voxdroid/shibaccus-web/issues)
 
 ---
 
